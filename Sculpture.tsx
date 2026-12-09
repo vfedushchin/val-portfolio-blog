@@ -1,15 +1,21 @@
-import React, {useEffect, useRef, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 
 // Project a twisted stack of elliptical rings onto a two-dimensional canvas.
 export function Sculpture() {
-  const canvas = useRef(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
   const [moving, setMoving] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const angle = useRef(0)
   useEffect(() => {
-    const el = canvas.current
-    const ctx = el.getContext('2d')
-    let frame, previous, dragX, visible = true
-    function draw(time) {
+    const element = canvas.current
+    const context = element?.getContext('2d')
+    if (!element || !context) return
+    const el = element
+    const ctx = context
+    let frame = 0
+    let previous: number | undefined
+    let dragX: number | null = null
+    let visible = true
+    function draw(time: number) {
       const {width:w,height:h} = el.getBoundingClientRect()
       const ratio = Math.min(devicePixelRatio,2)
       if(el.width !== Math.round(w*ratio) || el.height !== Math.round(h*ratio)) {
@@ -35,12 +41,12 @@ export function Sculpture() {
         ctx.strokeStyle='hsl('+(68+v*13)+' 96% '+(47+v*25)+'%)'; ctx.lineWidth=1.15;ctx.stroke()
       }
     }
-    function tick(t){draw(t);if(moving && visible)frame=requestAnimationFrame(tick)}
+    function tick(t: number){draw(t);if(moving && visible)frame=requestAnimationFrame(tick)}
     function restart(){cancelAnimationFrame(frame);previous=undefined;if(visible)frame=requestAnimationFrame(tick)}
     const resize=new ResizeObserver(restart);resize.observe(el)
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;restart()});observer.observe(el)
-    const down=e=>{dragX=e.clientX;el.setPointerCapture(e.pointerId)}
-    const move=e=>{if(dragX!=null){angle.current+=(e.clientX-dragX)*.015;dragX=e.clientX;draw(performance.now())}}
+    const down=(e: PointerEvent)=>{dragX=e.clientX;el.setPointerCapture(e.pointerId)}
+    const move=(e: PointerEvent)=>{if(dragX!=null){angle.current+=(e.clientX-dragX)*.015;dragX=e.clientX;draw(performance.now())}}
     const up=()=>{dragX=null}
     el.onpointerdown=down;el.onpointermove=move;el.onlostpointercapture=up
     return ()=>{resize.disconnect();observer.disconnect();cancelAnimationFrame(frame);el.onpointerdown=el.onpointermove=el.onlostpointercapture=null}

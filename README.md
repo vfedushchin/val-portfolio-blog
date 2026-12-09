@@ -1,6 +1,6 @@
 # Valeriy Fedushchin — Frontend portfolio
 
-An English-language portfolio built with React and Vite. The interactive sculpture supports pointer rotation, and the scroll-driven section transitions respect the visitor’s reduced-motion preference.
+An English-language portfolio built with React, TypeScript and Vite. The interactive sculpture supports pointer rotation, and the scroll-driven heading animations respect the visitor’s reduced-motion preference.
 
 [View the public portfolio](https://valeriy-fedushchin-portfolio.curvedcycle4096.chatgpt.site)
 
@@ -23,13 +23,13 @@ Open the Local URL printed by Vite. Edits appear automatically. If npm reports E
 
 ## Editing the portfolio
 
-- `profile.js` contains experience, skills, biography and contact links.
-- `main.jsx` defines the page sections and navigation.
-- `Sculpture.jsx` draws and animates the interactive sculpture.
-- `useScrollDepth.js` tracks section positions. `style.css` defines the layout and scroll transformations.
+- `profile.ts` contains experience, skills, biography and contact links.
+- `main.tsx` defines the page sections and navigation.
+- `Sculpture.tsx` draws and animates the interactive sculpture.
+- `SectionTitle.tsx` animates individual heading letters. `style.css` defines the layout and scroll transformations.
 
 ## Build and publication
 
-Run `npm run build` to create the production files in `dist/`. To inspect the production build locally, run `npm exec vite preview`.
+Run `npm run typecheck` for a strict TypeScript check. Run `npm run build` to create the production files in `dist/`. To inspect the production build locally, run `npm exec vite preview`.
 
 Source changes are pushed to the private GitHub repository. Publication to OpenAI Sites is a separate deployment using the project configured in `.openai/hosting.json`.

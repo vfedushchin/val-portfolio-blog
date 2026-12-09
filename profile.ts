@@ -1,3 +1,5 @@
+type Experience = [company: string, dates: string, role: string, description: string, url?: string]
+
 export const profile = {
   name: 'Valeriy Fedushchin', role: 'Senior Frontend Engineer',
   introduction: 'I build authoring tools, marketplaces and interactive interfaces with React, TypeScript and Angular.',
@@ -20,5 +22,5 @@ export const profile = {
     ['ExterNetworks','2016–2020','Frontend Developer','Developed Angular and Ionic interfaces for Field Engineer, a marketplace for telecom and IT field engineers. Contributed to SPA architecture and legacy Angular migrations.','https://www.fieldengineer.com/'],
     ['YoCoin','2018–2019','Frontend Developer','Developed wallet, block explorer and merchant payment interfaces. Connected REST APIs and WebSocket streams to the Angular trading interface.'],
     ['TemplateMonster','2003–2016','Web Developer / Flash Team Lead','Led a team building interactive Flash websites, then developed responsive templates for WordPress, Wix and other platforms.']
-  ]
+  ] satisfies Experience[]
 }
