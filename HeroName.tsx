@@ -4,6 +4,7 @@ const glyphs = '01<>+≡/∗'
 
 export function HeroName({ name }: { name: string }) {
   const heading = useRef<HTMLHeadingElement>(null)
+  const dot = useRef<HTMLElement>(null)
   useEffect(() => {
     const node = heading.current
     if (!node) return
@@ -13,20 +14,32 @@ export function HeroName({ name }: { name: string }) {
     let visible = false
     let previous = -1
     let animation: Animation | undefined
+    let pulse: Animation | undefined
 
     function schedule() {
       clearTimeout(timer)
       animation?.cancel()
+      pulse?.cancel()
       if (!visible || document.hidden || motion.matches || !letters.length) return
       timer = window.setTimeout(() => {
         const index = (previous + 1 + Math.floor(Math.random() * Math.max(1, letters.length - 1))) % letters.length
         previous = index
+        const direction = index % 2 ? 1 : -1
+        const turn = (degrees: number, lift: number) =>
+          `perspective(6em) translateY(${lift}em) rotateY(${direction * degrees}deg)`
+        const timing = { duration: 840, easing: 'cubic-bezier(.42,0,.22,1)' }
         animation = letters[index].animate([
-          { transform: 'none' },
-          { transform: 'translate(2px,-1px) skewX(-7deg)', textShadow: '-2px 0 #d5fb4a', offset: .22 },
-          { transform: 'translateX(-1px)', offset: .48 },
-          { transform: 'none' }
-        ], { duration: 230, easing: 'steps(2,end)' })
+          { transform: turn(0, 0) },
+          { transform: turn(65, -.055), offset: .23 },
+          { transform: turn(180, -.12), color: '#d5fb4a', textShadow: '0 0 .12em #d5fb4a80', offset: .5 },
+          { transform: turn(330, -.025), offset: .82 },
+          { transform: turn(360, 0) }
+        ], timing)
+        pulse = dot.current?.animate([
+          { transform: 'scale(1)' },
+          { transform: 'scale(1.65)', textShadow: '0 0 .14em #d5fb4a', offset: .5 },
+          { transform: 'scale(1)' }
+        ], timing)
         animation.onfinish = schedule
       }, 3200 + Math.random() * 3500)
     }
@@ -40,6 +53,7 @@ export function HeroName({ name }: { name: string }) {
     return () => {
       clearTimeout(timer)
       animation?.cancel()
+      pulse?.cancel()
       observer.disconnect()
       document.removeEventListener('visibilitychange', schedule)
       motion.removeEventListener('change', schedule)
@@ -56,7 +70,7 @@ export function HeroName({ name }: { name: string }) {
             <span className="name-face">{letter}</span>
             <span className="name-signal">{glyphs[(i * 5) % glyphs.length]}</span>
           </span>
-        })}{line === words.length - 1 && <em>...</em>}
+        })}{line === words.length - 1 && <em className="name-dot" ref={dot}>.</em>}
       </span>
     )}
   </h1>

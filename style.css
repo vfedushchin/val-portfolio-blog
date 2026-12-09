@@ -12,6 +12,7 @@
   .title-code { text-shadow: 0 .12em .18em #8bbd3655; }
 }
 
+.name-dot { display: inline-block; transform-origin: 50% 88%; }
 .name-line { display: block; white-space: nowrap; }
 .name-letter, .name-face { display: inline-block; position: relative; }
 .name-signal { display: none; }
