@@ -9,12 +9,16 @@ export function useScrollDepth(mainRef) {
     function paint() {
       frame = 0
       const height = window.innerHeight
+      const remaining = document.documentElement.scrollHeight - window.scrollY - height
       const bounds = sections.map(section => section.getBoundingClientRect())
       bounds.forEach(({ top, bottom }, index) => {
         // Keep the central reading area still, including within tall sections.
         const entering = Math.max(0, (top - height * 0.44) / (height * 0.56))
         const leaving = Math.max(0, (height * 0.50 - bottom) / (height * 0.50))
-        const depth = Math.max(-1, Math.min(1, entering - leaving))
+        const arrival = index === sections.length - 1
+          ? Math.min(entering, Math.max(0, remaining / (height * 0.4)))
+          : entering
+        const depth = Math.max(-1, Math.min(1, arrival - leaving))
         sections[index].style.setProperty('--depth', depth.toFixed(4))
         sections[index].style.setProperty('--distance', Math.abs(depth).toFixed(4))
       })

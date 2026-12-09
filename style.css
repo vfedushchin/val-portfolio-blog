@@ -2,23 +2,45 @@
 .contacts{display:flex;gap:1.5rem;flex-wrap:wrap;color:var(--lime)}
 
 @media (prefers-reduced-motion: no-preference) {
+  body { overflow-x: clip; }
+
   main > section {
     --depth: 0;
     --distance: 0;
+    --flight: min(16vw, 220px);
   }
 
-  .hero > *, .spread > * {
-    transform: perspective(1100px)
-      translateY(calc(var(--depth) * 29px))
-      translateZ(calc(var(--distance) * -85px))
-      rotateX(calc(var(--depth) * 5deg));
-    transform-origin: center;
+  .spread h2, .hero .intro {
+    align-self: start;
+    transform-origin: left center;
+    transform: perspective(850px)
+      translateX(calc(-1 * var(--depth) * var(--flight)))
+      rotateY(calc(var(--depth) * 48deg))
+      rotateZ(calc(var(--depth) * -9deg));
+  }
+  .hero .intro { align-self: center; }
+
+  .spread h2 span {
+    display: inline-block;
+    transform: translate(calc(var(--distance) * var(--scatter-x)), calc(var(--depth) * var(--scatter-y)))
+      rotate(calc(var(--depth) * var(--spin)));
   }
 
-  .hero figure, .spread h2 {
-    transform: perspective(1100px)
-      translateY(calc(var(--depth) * -26px))
-      translateZ(calc(var(--distance) * -135px))
-      rotateX(calc(var(--depth) * -4deg));
+  .spread > div > *, .hero figure {
+    --direction: 1;
+    transform-origin: right center;
+    transform: perspective(850px)
+      translateX(calc(var(--direction) * var(--depth) * var(--flight)))
+      translateZ(calc(var(--distance) * -160px))
+      rotateY(calc(var(--direction) * var(--depth) * -52deg))
+      rotateX(calc(var(--depth) * 24deg))
+      rotateZ(calc(var(--direction) * var(--depth) * 8deg));
   }
+
+  .spread > div > :nth-child(even) {
+    --direction: -1;
+    transform-origin: left center;
+  }
+
+  .spread:focus-within { --depth: 0 !important; --distance: 0 !important; }
 }
