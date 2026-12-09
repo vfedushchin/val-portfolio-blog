@@ -19,7 +19,7 @@ export function HeroName({ name }: { name: string }) {
       clearTimeout(timer)
       animation?.cancel()
       dot.current?.classList.remove('converging')
-      if (!visible || document.hidden || motion.matches || !letters.length) return
+      if (!visible || node?.classList.contains('awaiting-return') || document.hidden || motion.matches || !letters.length) return
       timer = window.setTimeout(() => {
         const index = (previous + 1 + Math.floor(Math.random() * Math.max(1, letters.length - 1))) % letters.length
         previous = index
@@ -38,10 +38,18 @@ export function HeroName({ name }: { name: string }) {
         animation.onfinish = schedule
       }, 3200 + Math.random() * 3500)
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        visible = entry.isIntersecting
+        // Arm the entrance only after the whole name has passed above the viewport.
+        if (!visible && entry.boundingClientRect.bottom <= 0) {
+          node.classList.add('awaiting-return')
+        } else if (entry.intersectionRatio >= 0.5) {
+          node.classList.remove('awaiting-return')
+        }
+      }
       schedule()
-    })
+    }, { threshold: [0, 0.5] })
     observer.observe(node)
     document.addEventListener('visibilitychange', schedule)
     motion.addEventListener('change', schedule)
@@ -50,6 +58,7 @@ export function HeroName({ name }: { name: string }) {
       animation?.cancel()
       dot.current?.classList.remove('converging')
       observer.disconnect()
+      node.classList.remove('awaiting-return')
       document.removeEventListener('visibilitychange', schedule)
       motion.removeEventListener('change', schedule)
     }

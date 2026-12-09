@@ -64,3 +64,10 @@
     85% { opacity: 1; transform: scale(1.2); text-shadow: 0 0 .12em var(--lime); }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .awaiting-return :is(.name-face, .name-signal, .name-dot) {
+    animation: none;
+    opacity: 0;
+  }
+}
