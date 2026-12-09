@@ -32,4 +32,4 @@ Open the Local URL printed by Vite. Edits appear automatically. If npm reports E
 
 Run `npm run typecheck` for a strict TypeScript check. Run `npm run build` to create the production files in `dist/`. To inspect the production build locally, run `npm exec vite preview`.
 
-Source changes are pushed to the private GitHub repository. Publication to OpenAI Sites is a separate deployment using the project configured in `.openai/hosting.json`.
+Every push to main triggers the Portfolio build workflow. It checks TypeScript, builds the site and uploads dist with the commit SHA in revision.txt. An hourly Codex automation checks the latest main commit and publishes its successful build to the existing public OpenAI Site. The live revision.txt identifies the deployed GitHub commit.
