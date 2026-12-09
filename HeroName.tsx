@@ -14,12 +14,11 @@ export function HeroName({ name }: { name: string }) {
     let visible = false
     let previous = -1
     let animation: Animation | undefined
-    let pulse: Animation | undefined
 
     function schedule() {
       clearTimeout(timer)
       animation?.cancel()
-      pulse?.cancel()
+      dot.current?.classList.remove('converging')
       if (!visible || document.hidden || motion.matches || !letters.length) return
       timer = window.setTimeout(() => {
         const index = (previous + 1 + Math.floor(Math.random() * Math.max(1, letters.length - 1))) % letters.length
@@ -35,11 +34,7 @@ export function HeroName({ name }: { name: string }) {
           { transform: turn(330, -.025), offset: .82 },
           { transform: turn(360, 0) }
         ], timing)
-        pulse = dot.current?.animate([
-          { transform: 'scale(1)' },
-          { transform: 'scale(1.65)', textShadow: '0 0 .14em #d5fb4a', offset: .5 },
-          { transform: 'scale(1)' }
-        ], timing)
+        dot.current?.classList.add('converging')
         animation.onfinish = schedule
       }, 3200 + Math.random() * 3500)
     }
@@ -53,7 +48,7 @@ export function HeroName({ name }: { name: string }) {
     return () => {
       clearTimeout(timer)
       animation?.cancel()
-      pulse?.cancel()
+      dot.current?.classList.remove('converging')
       observer.disconnect()
       document.removeEventListener('visibilitychange', schedule)
       motion.removeEventListener('change', schedule)
@@ -70,7 +65,12 @@ export function HeroName({ name }: { name: string }) {
             <span className="name-face">{letter}</span>
             <span className="name-signal">{glyphs[(i * 5) % glyphs.length]}</span>
           </span>
-        })}{line === words.length - 1 && <em className="name-dot" ref={dot}>.</em>}
+        })}{line === words.length - 1 && <em className="name-dot" ref={dot} style={{'--delay': index * 43 + 'ms'} as CSSProperties}>
+          <span className="dot-core">.</span>
+          {['cyan', 'violet', 'amber'].map(color =>
+            <span key={color} className={`dot-particle ${color}`}>.</span>
+          )}
+        </em>}
       </span>
     )}
   </h1>
