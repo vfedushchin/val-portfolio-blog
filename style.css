@@ -11,3 +11,28 @@
   .title-letter { transform-style: preserve-3d; }
   .title-code { text-shadow: 0 .12em .18em #8bbd3655; }
 }
+
+.name-line { display: block; white-space: nowrap; }
+.name-letter, .name-face { display: inline-block; position: relative; }
+.name-signal { display: none; }
+@media (max-width: 440px) {
+  h1.hero-name { font-size: clamp(2.6rem, 12vw, 3.5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .name-face { animation: name-resolve 450ms var(--delay) both; }
+  .name-signal {
+    display: block; position: absolute; inset: 0; pointer-events: none;
+    font-family: monospace; font-size: .68em; color: var(--lime);
+    animation: name-trace 440ms var(--delay) both;
+  }
+  @keyframes name-resolve {
+    0%, 20% { opacity: 0; transform: translateY(.14em); clip-path: inset(80% 0 0); }
+    58% { opacity: 1; clip-path: inset(0); transform: translateY(-.02em); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes name-trace {
+    0%, 100% { opacity: 0; }
+    15% { opacity: .9; transform: translateY(-.23em); }
+    65% { opacity: .45; transform: translateY(.28em); }
+  }
+}
