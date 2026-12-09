@@ -6,10 +6,10 @@ An English-language portfolio built with React, TypeScript and Vite. The interac
 
 ## Local development
 
-Run the commands from the clone containing `package.json`. On Valeriy’s Mac, the clone is inside a parent folder with the same name:
+Run the commands from the repository root, where `package.json` is located. On Valeriy’s Mac:
 
 ```sh
-cd /Users/valeriyfedushchin/works/AI/val-portfolio-blog/val-portfolio-blog
+cd /Users/valeriyfedushchin/works/AI/val-portfolio-blog
 ```
 
 Use Node.js 22 or 24. With nvm and Node 24 installed, run `nvm use 24`. Then install the locked dependencies and start the development server:
