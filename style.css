@@ -71,3 +71,126 @@
     opacity: 0;
   }
 }
+
+.portrait {
+  width: min(100%, 32rem);
+  margin: 2rem 0 0;
+  perspective: 900px;
+  background: radial-gradient(ellipse at 50% 68%, #303d23, transparent 74%);
+}
+.portrait-stage { position: relative; }
+.portrait img { display: block; width: 100%; height: auto; }
+.portrait-mosaic { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-stage {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 240ms ease-out;
+  }
+  .portrait-stage[data-assembled="true"] {
+    animation: portrait-merge 520ms 1575ms cubic-bezier(.45,0,.35,1) both;
+  }
+  .portrait-stage[data-assembled="true"] img {
+    clip-path: inset(0 0 calc(100% - var(--portrait-merge)) 0);
+  }
+  .portrait-mosaic { display: block; position: absolute; inset: 0; }
+  .portrait-mosaic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent, #e2ff9c85, transparent);
+    mask: url('/portrait.webp') center / 100% 100%;
+    clip-path: inset(calc(var(--portrait-merge) - 1.5%) 0 calc(98.5% - var(--portrait-merge)) 0);
+    animation: portrait-merge-light 520ms 1575ms both;
+  }
+  @keyframes portrait-merge { from { --portrait-merge: 0%; } to { --portrait-merge: 100%; } }
+  @keyframes portrait-merge-light { 0%, 100% { opacity: 0; } 25%, 75% { opacity: 1; } }
+  .portrait-tile {
+    position: absolute;
+    left: calc(var(--x) * 10%);
+    top: calc(var(--y) * 12.5%);
+    width: 10%;
+    height: 12.5%;
+    animation: portrait-assemble 1020ms var(--delay) cubic-bezier(.17,.8,.22,1) both;
+    clip-path: inset(max(0%, calc(var(--portrait-merge) * 8 - var(--y) * 100%)) 0 0);
+  }
+  .portrait-tile > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: url('/portrait.webp') calc(var(--x) * 100% / 9) calc(var(--y) * 100% / 7) / 1000% 800% no-repeat;
+  }
+  @keyframes portrait-assemble {
+    0% { opacity: 0; transform: translate3d(var(--spread),var(--lift),-230px) rotateX(32deg) rotateY(var(--flip)) scale(.6); filter: brightness(1.9) saturate(.5); }
+    45% { opacity: 1; }
+    70% { transform: translateZ(19px) rotateY(-7deg); filter: brightness(1.18); }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+
+}
+
+.portrait img { mask-image: linear-gradient(#000 87.5%, transparent 99%); }
+.portrait-tile-edge > span { mask-image: linear-gradient(#000, transparent 92%); }
+.portrait-base {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 2%, #668141 28%, var(--lime) 50%, #668141 72%, transparent 98%);
+}
+.portrait-base::after {
+  content: '';
+  position: absolute;
+  inset: -5px 20%;
+  background: radial-gradient(ellipse, #d5fb4a50, transparent 68%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-stage[data-assembled="true"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent, #cef96a38 47%, #edffbc96 50%, transparent 54%);
+    mask-image: url('/portrait.webp');
+    mask-size: 100% 100%;
+    animation: portrait-scan 740ms 480ms ease-in-out both;
+  }
+  @keyframes portrait-scan {
+    0% { opacity: 0; clip-path: inset(0 0 86%); background-position: 0 -145px; }
+    16% { opacity: 1; }
+    80% { opacity: .75; }
+    100% { opacity: 0; clip-path: inset(86% 0 0); background-position: 0 145px; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-shimmer .portrait-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    mask: url('/portrait.webp') center / 100% 100%;
+    background: linear-gradient(116deg, transparent 37%, #75ebd800 43%, #75ebd845 46%, #e7ffaf85 50%, #d5fb4a44 53%, transparent 60%) 100% 0 / 300% 100%;
+    mix-blend-mode: screen;
+    animation: portrait-sheen 1200ms ease-in-out both;
+  }
+  .portrait-shimmer .portrait-base::after {
+    animation: portrait-base-glow 1200ms ease-in-out both;
+  }
+  @keyframes portrait-sheen {
+    from { background-position: 100% 0; opacity: 0; }
+    25%,75% { opacity: 1; }
+    to { background-position: 0 0; opacity: 0; }
+  }
+  @keyframes portrait-base-glow {
+    0%, 100% { transform: scaleX(1); opacity: .6; }
+    65% { transform: scaleX(1.18); opacity: 1; }
+  }
+}
+
+
+@property --portrait-merge {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
