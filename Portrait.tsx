@@ -18,8 +18,8 @@ export function Portrait({name}: {name: string}) {
     const element = figure.current
     if (!element) return
     const observer = new IntersectionObserver(([entry]) => {
-      setVisible(entry.isIntersecting)
-    }, {threshold: .24})
+      setVisible(wasVisible => entry.isIntersecting && (wasVisible || entry.intersectionRatio >= .24))
+    }, {threshold: [0, .24]})
     observer.observe(element)
     return () => observer.disconnect()
   }, [])

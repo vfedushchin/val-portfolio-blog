@@ -90,6 +90,7 @@
   .portrait-stage[data-assembled="true"] {
     animation: portrait-merge 520ms 1575ms cubic-bezier(.45,0,.35,1) both;
   }
+  .portrait-stage[data-assembled="false"] img { opacity: 0; }
   .portrait-stage[data-assembled="true"] img {
     clip-path: inset(0 0 calc(100% - var(--portrait-merge)) 0);
   }
