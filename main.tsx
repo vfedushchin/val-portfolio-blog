@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import {HeroName} from './HeroName'
 import {SectionTitle} from './SectionTitle'
 import {createRoot} from 'react-dom/client'
@@ -5,6 +6,20 @@ import {profile as p} from './profile'
 import {Sculpture} from './Sculpture'
 import {Portrait} from './Portrait'
 import './style.css'
+
+function ProjectLink({href, children}: {href: string; children: string}) {
+  return <a className="project-link" href={href}>
+    <span className="project-link-matrix" aria-hidden="true">
+      {Array.from({length: 57}, (_, index) => (
+        <span key={index} style={{
+          '--build-delay': ((index * 37) % 220) + 'ms',
+          '--pulse-delay': (index * 113 % 1800) + 'ms',
+        } as CSSProperties}>{index % 5 === 0 ? '01+'[index % 3] : ''}</span>
+      ))}
+    </span>
+    <span className="project-link-label">{children}</span>
+  </a>
+}
 
 function Portfolio(){
   return <><header><a className="brand" href="#top" aria-label="Valeriy Fedushchin, home">vf<span>.</span></a><nav>{['About','Experience','Skills','Contact'].map(title=><a key={title} href={'#'+title.toLowerCase()}>{title}</a>)}</nav></header>
@@ -17,16 +32,12 @@ function Portfolio(){
         <article className="project-card">
           <h3>Matter Studio</h3>
           <p>An interactive digital material lab exploring form, surface and sensation.</p>
-          <a className="project-link" href="https://matter-studio-vf.curvedcycle4096.chatgpt.site/">
-            <span>Explore Matter Studio</span><i aria-hidden="true" />
-          </a>
+          <ProjectLink href="https://matter-studio-vf.curvedcycle4096.chatgpt.site/">Explore Matter Studio</ProjectLink>
         </article>
         <article className="project-card">
           <h3>Orbit Object</h3>
           <p>An interactive study in motion, form and digital space.</p>
-          <a className="project-link" href="https://orbit-object-001.curvedcycle4096.chatgpt.site/">
-            <span>Explore Orbit Object</span><i aria-hidden="true" />
-          </a>
+          <ProjectLink href="https://orbit-object-001.curvedcycle4096.chatgpt.site/">Explore Orbit Object</ProjectLink>
         </article>
       </div>
     </section><section className="spread" id="contact"><SectionTitle>Get in touch</SectionTitle><div><p className="story">{p.contact}</p><div className="contacts"><a href={'mailto:'+p.email}>{p.email}</a><a href={p.linkedin}>LinkedIn</a></div></div></section></main><footer>{p.name}<a href="#top">Back to top</a></footer></>
