@@ -279,19 +279,48 @@
   .project-link:is(:hover, :focus-visible) .project-link-matrix > span:nth-child(7n + 3) {
     animation-duration: 340ms, 1850ms;
   }
-  .project-link[data-departing="true"]:not(:hover):not(:focus-visible) .project-link-matrix {
-    animation: matrix-base-out 170ms ease-out both;
+  .project-link[data-departing="true"]:not(:hover):not(:focus-visible) .project-link-fold > span {
+    animation: matrix-fold-away 390ms var(--fold-delay, 0ms) cubic-bezier(.24,.65,.36,1) both;
   }
-  .project-link[data-departing="true"]:not(:hover):not(:focus-visible) .project-link-matrix > span {
-    animation: matrix-scatter 360ms var(--scatter-delay) cubic-bezier(.2,.55,.5,1) both;
+  @keyframes matrix-fold-away {
+    from { opacity: 1; transform: none; }
+    40% { opacity: .95; transform: rotateY(var(--fold-angle)) scale(.94); }
+    to {
+      opacity: 0;
+      transform: translate3d(var(--fold-x), var(--fold-y), -38px) rotateY(var(--fold-angle)) scale(.45);
+    }
   }
-  @keyframes matrix-base-out {
-    from { background-color: #293818; }
-    to { background-color: transparent; }
-  }
-  @keyframes matrix-scatter {
-    from { opacity: 1; }
-    35% { opacity: .8; background-color: #42622b; }
-    to { opacity: 0; transform: translate(var(--scatter-x), var(--scatter-y)) scale(.35); }
-  }
+}
+
+.project-link-fold {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  perspective: 160px;
+  pointer-events: none;
+}
+.project-link-fold > span {
+  --fold-angle: 68deg;
+  --fold-x: 5px;
+  --fold-y: -12px;
+  opacity: 0;
+  background: #293818;
+}
+.project-link-fold > :first-child {
+  --fold-x: -13px;
+  --fold-y: -7px;
+  border-radius: .3rem 0 0 .3rem;
+  transform-origin: right center;
+}
+.project-link-fold > :nth-child(2) {
+  --fold-delay: 45ms;
+  --fold-angle: -32deg;
+}
+.project-link-fold > :last-child {
+  --fold-angle: -68deg;
+  --fold-x: 13px;
+  --fold-y: 8px;
+  border-radius: 0 .3rem .3rem 0;
+  transform-origin: left center;
 }

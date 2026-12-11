@@ -19,12 +19,10 @@ function ProjectLink({href, children}: {href: string; children: string}) {
         <span key={index} style={{
           '--build-delay': ((index * 37) % 220) + 'ms',
           '--pulse-delay': (index % 19 * 46 + Math.floor(index / 19) * 65) + 'ms',
-          '--scatter-x': ((index % 19 - 9) * 2 + (index * 11 % 9) - 4) + 'px',
-          '--scatter-y': ((index < 19 ? -1 : 1) * (9 + index * 7 % 19)) + 'px',
-          '--scatter-delay': (index * 29 % 105) + 'ms',
         } as CSSProperties}>{index % 5 === 0 ? '01+'[index % 3] : ''}</span>
       ))}
     </span>
+    <span className="project-link-fold" aria-hidden="true"><span /><span /><span /></span>
     <span className="project-link-label">{children}</span>
   </a>
 }
