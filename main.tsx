@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import {HeroName} from './HeroName'
 import {SectionTitle} from './SectionTitle'
 import {createRoot} from 'react-dom/client'
@@ -8,12 +8,20 @@ import {Portrait} from './Portrait'
 import './style.css'
 
 function ProjectLink({href, children}: {href: string; children: string}) {
-  return <a className="project-link" href={href}>
+  const [departing, setDeparting] = useState(false)
+  return <a className="project-link" href={href} data-departing={departing}
+    onPointerEnter={() => setDeparting(false)}
+    onPointerLeave={() => setDeparting(true)}
+    onFocus={() => setDeparting(false)}
+    onBlur={() => setDeparting(true)}>
     <span className="project-link-matrix" aria-hidden="true">
       {Array.from({length: 57}, (_, index) => (
         <span key={index} style={{
           '--build-delay': ((index * 37) % 220) + 'ms',
-          '--pulse-delay': (index * 113 % 1800) + 'ms',
+          '--pulse-delay': (index % 19 * 46 + Math.floor(index / 19) * 65) + 'ms',
+          '--scatter-x': ((index % 19 - 9) * 2 + (index * 11 % 9) - 4) + 'px',
+          '--scatter-y': ((index < 19 ? -1 : 1) * (9 + index * 7 % 19)) + 'px',
+          '--scatter-delay': (index * 29 % 105) + 'ms',
         } as CSSProperties}>{index % 5 === 0 ? '01+'[index % 3] : ''}</span>
       ))}
     </span>

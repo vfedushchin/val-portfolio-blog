@@ -264,12 +264,34 @@
 }
 @keyframes matrix-cell-pulse {
   0%, 72%, 100% { background-color: #293818; }
-  81% { background-color: #465e24; }
-  88% { background-color: #34471d; }
+  77% { background-color: #527237; box-shadow: inset 0 0 4px #c8fd773d; }
+  84% { background-color: #304b35; }
+  90% { background-color: #3b5840; }
 }
 
 @keyframes matrix-cell-flight {
   0%, 13%, 100% { translate: 0 0; scale: 1; background-color: #293818; }
   5% { translate: var(--flight-x) var(--flight-y); scale: .8; background-color: var(--flight-color); }
   8% { scale: .94; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-link:is(:hover, :focus-visible) .project-link-matrix > span:nth-child(7n + 3) {
+    animation-duration: 340ms, 1850ms;
+  }
+  .project-link[data-departing="true"]:not(:hover):not(:focus-visible) .project-link-matrix {
+    animation: matrix-base-out 170ms ease-out both;
+  }
+  .project-link[data-departing="true"]:not(:hover):not(:focus-visible) .project-link-matrix > span {
+    animation: matrix-scatter 360ms var(--scatter-delay) cubic-bezier(.2,.55,.5,1) both;
+  }
+  @keyframes matrix-base-out {
+    from { background-color: #293818; }
+    to { background-color: transparent; }
+  }
+  @keyframes matrix-scatter {
+    from { opacity: 1; }
+    35% { opacity: .8; background-color: #42622b; }
+    to { opacity: 0; transform: translate(var(--scatter-x), var(--scatter-y)) scale(.35); }
+  }
 }
