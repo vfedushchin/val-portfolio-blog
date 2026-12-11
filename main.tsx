@@ -13,10 +13,21 @@ function Portfolio(){
     <section className="spread" id="experience"><SectionTitle>Experience</SectionTitle><div>{p.experience.map(([company,date,role,body,url],i)=><details key={company} open={i===0}><summary><span className="date">{date}</span><strong>{company}</strong><span className="toggle" aria-hidden="true"/></summary><article><b>{role}</b><p>{body}</p>{url&&<a href={url}>Visit Field Engineer</a>}</article></details>)}</div></section>
     <section className="spread" id="skills"><SectionTitle>Skills</SectionTitle><div>{Object.entries(p.skills).map(([group,skills])=><div className="group" key={group}><h3>{group}</h3><p>{skills}</p></div>)}</div></section><section className="spread" id="projects">
       <SectionTitle>Projects</SectionTitle>
-      <div className="group">
-        <h3>Matter Studio</h3>
-        <p>An interactive digital material lab exploring form, surface and sensation.</p>
-        <p><a href="https://matter-studio-vf.curvedcycle4096.chatgpt.site/">Explore Matter Studio</a></p>
+      <div className="project-list">
+        <article className="project-card">
+          <h3>Matter Studio</h3>
+          <p>An interactive digital material lab exploring form, surface and sensation.</p>
+          <a className="project-link" href="https://matter-studio-vf.curvedcycle4096.chatgpt.site/">
+            <span>Explore Matter Studio</span><i aria-hidden="true" />
+          </a>
+        </article>
+        <article className="project-card">
+          <h3>Orbit Object</h3>
+          <p>An interactive study in motion, form and digital space.</p>
+          <a className="project-link" href="https://orbit-object-001.curvedcycle4096.chatgpt.site/">
+            <span>Explore Orbit Object</span><i aria-hidden="true" />
+          </a>
+        </article>
       </div>
     </section><section className="spread" id="contact"><SectionTitle>Get in touch</SectionTitle><div><p className="story">{p.contact}</p><div className="contacts"><a href={'mailto:'+p.email}>{p.email}</a><a href={p.linkedin}>LinkedIn</a></div></div></section></main><footer>{p.name}<a href="#top">Back to top</a></footer></>
 }
