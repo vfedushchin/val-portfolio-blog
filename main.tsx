@@ -85,6 +85,14 @@ function Portfolio(){
           </div>
           <ProjectPreview asset="orbit" title="PRISM /001" />
         </article>
+        <article className="project-card">
+          <div className="project-copy">
+            <h3>Afterimage</h3>
+            <p>A photographic archive of human memory. Scroll through seven chapters as photographs shift and overlap.</p>
+            <ProjectLink href="https://afterimage-vf.curvedcycle4096.chatgpt.site/">Explore Afterimage</ProjectLink>
+          </div>
+          <ProjectPreview asset="afterimage" title="Afterimage" />
+        </article>
       </div>
     </section><section className="spread" id="contact"><SectionTitle>Get in touch</SectionTitle><div><p className="story">{p.contact}</p><div className="contacts"><a href={'mailto:'+p.email}>{p.email}</a><a href={p.linkedin}>LinkedIn</a></div></div></section></main><footer>{p.name}<a href="#top">Back to top</a></footer></>
 }
