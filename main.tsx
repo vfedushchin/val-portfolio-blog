@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import {HeroName} from './HeroName'
 import {SectionTitle} from './SectionTitle'
 import {createRoot} from 'react-dom/client'
@@ -6,6 +6,40 @@ import {profile as p} from './profile'
 import {Sculpture} from './Sculpture'
 import {Portrait} from './Portrait'
 import './style.css'
+
+function ProjectPreview({asset, title}: {asset: string; title: string}) {
+  const video = useRef<HTMLVideoElement>(null)
+  const [requested, setRequested] = useState(false)
+  const [playing, setPlaying] = useState(false)
+
+  function start() {
+    const player = video.current
+    if (!player) return
+    if (!player.getAttribute('src')) player.src = `/projects/${asset}.mp4`
+    setRequested(true)
+    void player.play().catch(() => setPlaying(false))
+  }
+
+  function stop() {
+    video.current?.pause()
+    setPlaying(false)
+  }
+
+  return <button type="button" className="project-preview"
+    aria-label={`Play or pause ${title} preview`} aria-pressed={playing}
+    onPointerEnter={event => { if (event.pointerType === 'mouse' && !matchMedia('(prefers-reduced-motion: reduce)').matches) start() }}
+    onPointerLeave={event => { if (event.pointerType === 'mouse') stop() }}
+    onBlur={stop}
+    onClick={() => {
+      if (requested && !video.current?.paused) stop()
+      else start()
+    }}>
+    <img src={`/projects/${asset}.webp`} alt="" width="704" height="440" loading="lazy" />
+    <video ref={video} muted playsInline loop preload="none" aria-hidden="true"
+      onPlaying={() => setPlaying(true)} className={playing ? 'is-playing' : ''} />
+    <span className="preview-indicator" aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>
+  </button>
+}
 
 function ProjectLink({href, children}: {href: string; children: string}) {
   const [departing, setDeparting] = useState(false)
@@ -28,7 +62,7 @@ function ProjectLink({href, children}: {href: string; children: string}) {
 }
 
 function Portfolio(){
-  return <><header><a className="brand" href="#top" aria-label="Valeriy Fedushchin, home">vf<span>.</span></a><nav>{['About','Experience','Skills','Contact'].map(title=><a key={title} href={'#'+title.toLowerCase()}>{title}</a>)}</nav></header>
+  return <><header><a className="brand" href="#top" aria-label="Valeriy Fedushchin, home">vf<span>.</span></a><nav>{['About','Experience','Skills','Projects','Contact'].map(title=><a key={title} href={'#'+title.toLowerCase()}>{title}</a>)}</nav></header>
     <main id="top"><section className="hero"><div className="intro"><div className="label"><i/>{p.role}</div><HeroName name={p.name}/><p>{p.introduction}</p><a className="cta" href="#experience">Explore my experience</a></div><Sculpture/></section>
     <section className="spread" id="about"><SectionTitle>About</SectionTitle><div><p className="story">{p.about}</p><p>{p.location}</p><p>{p.education}</p><p>{p.languages}</p><Portrait name={p.name}/></div></section>
     <section className="spread" id="experience"><SectionTitle>Experience</SectionTitle><div>{p.experience.map(([company,date,role,body,url],i)=><details key={company} open={i===0}><summary><span className="date">{date}</span><strong>{company}</strong><span className="toggle" aria-hidden="true"/></summary><article><b>{role}</b><p>{body}</p>{url&&<a href={url}>Visit Field Engineer</a>}</article></details>)}</div></section>
@@ -36,14 +70,20 @@ function Portfolio(){
       <SectionTitle>Projects</SectionTitle>
       <div className="project-list">
         <article className="project-card">
-          <h3>Matter Studio</h3>
-          <p>An interactive digital material lab exploring form, surface and sensation.</p>
-          <ProjectLink href="https://matter-studio-vf.curvedcycle4096.chatgpt.site/">Explore Matter Studio</ProjectLink>
+          <div className="project-copy">
+            <h3>Matter Studio</h3>
+            <p>An interactive digital material lab exploring form, surface and sensation.</p>
+            <ProjectLink href="https://matter-studio-vf.curvedcycle4096.chatgpt.site/">Explore Matter Studio</ProjectLink>
+          </div>
+          <ProjectPreview asset="matter" title="Matter Studio" />
         </article>
         <article className="project-card">
-          <h3>Orbit Object</h3>
-          <p>An interactive study in motion, form and digital space.</p>
-          <ProjectLink href="https://orbit-object-001.curvedcycle4096.chatgpt.site/">Explore Orbit Object</ProjectLink>
+          <div className="project-copy">
+            <h3>PRISM /001</h3>
+            <p>An interactive optical instrument. Rotate it to explore smoked crystal, copper traces and a brass shutter.</p>
+            <ProjectLink href="https://orbit-object-001.curvedcycle4096.chatgpt.site/">Explore PRISM /001</ProjectLink>
+          </div>
+          <ProjectPreview asset="orbit" title="PRISM /001" />
         </article>
       </div>
     </section><section className="spread" id="contact"><SectionTitle>Get in touch</SectionTitle><div><p className="story">{p.contact}</p><div className="contacts"><a href={'mailto:'+p.email}>{p.email}</a><a href={p.linkedin}>LinkedIn</a></div></div></section></main><footer>{p.name}<a href="#top">Back to top</a></footer></>
