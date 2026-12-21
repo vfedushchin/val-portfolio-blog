@@ -62,7 +62,7 @@ function ProjectLink({href, children}: {href: string; children: string}) {
 }
 
 function Portfolio(){
-  return <><header><a className="brand" href="#top" aria-label="Valeriy Fedushchin, home">vf<span>.</span></a><nav>{['About','Experience','Skills','Projects','Contact'].map(title=><a key={title} href={'#'+title.toLowerCase()}>{title}</a>)}</nav></header>
+  return <><header><a className="brand" href="#top" aria-label="Valeriy Fedushchin, home">vf<span>.</span></a><nav>{['About','Experience','Skills','Projects','Contact'].map(title=><a key={title} href={'#'+title.toLowerCase()}>{title}</a>)}<a href={`${import.meta.env.BASE_URL}blog/`}>Blog</a></nav></header>
     <main id="top"><section className="hero"><div className="intro"><div className="label"><i/>{p.role}</div><HeroName name={p.name}/><p>{p.introduction}</p><a className="cta" href="#experience">Explore my experience</a></div><Sculpture/></section>
     <section className="spread" id="about"><SectionTitle>About</SectionTitle><div><p className="story">{p.about}</p><p>{p.location}</p><p>{p.education}</p><p>{p.languages}</p><Portrait name={p.name}/></div></section>
     <section className="spread" id="experience"><SectionTitle>Experience</SectionTitle><div>{p.experience.map(([company,date,role,body,url],i)=><details key={company} open={i===0}><summary><span className="date">{date}</span><strong>{company}</strong><span className="toggle" aria-hidden="true"/></summary><article><b>{role}</b><p>{body}</p>{url&&<a href={url}>Visit Field Engineer</a>}</article></details>)}</div></section>

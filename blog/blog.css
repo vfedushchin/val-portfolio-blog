@@ -1,0 +1,10 @@
+.blog-content { width: min(90%, 46rem); padding: clamp(2.5rem, 8vw, 6rem) 0; min-height: 65vh; }
+.blog-content article { padding: 0; }
+.blog-content h1 { font-size: clamp(2.7rem, 7vw, 5.6rem); line-height: 1; }
+.blog-content h2 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.035em; line-height: 1.2; margin-top: 1.6em; }
+.blog-content p, .blog-content li { color: var(--muted); line-height: 1.65; }
+.blog-content .label, .blog nav [aria-current="page"] { color: var(--lime); }
+.blog-content .blog-card { border-top: 1px solid var(--line); margin-top: 2rem; }
+.blog-content .blog-card a { text-decoration: none; }
+.blog-content .blog-card a:hover { text-decoration: underline; }
+@media (max-width: 360px) { header:has(nav a[href$="blog/"]) nav { flex-wrap: wrap; justify-content: flex-end; } }
