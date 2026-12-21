@@ -15,7 +15,7 @@ function ProjectPreview({asset, title}: {asset: string; title: string}) {
   function start() {
     const player = video.current
     if (!player) return
-    if (!player.getAttribute('src')) player.src = `/projects/${asset}.mp4`
+    if (!player.getAttribute('src')) player.src = `${import.meta.env.BASE_URL}projects/${asset}.mp4`
     setRequested(true)
     void player.play().catch(() => setPlaying(false))
   }
@@ -34,7 +34,7 @@ function ProjectPreview({asset, title}: {asset: string; title: string}) {
       if (requested && !video.current?.paused) stop()
       else start()
     }}>
-    <img src={`/projects/${asset}.webp`} alt="" width="704" height="440" loading="lazy" />
+    <img src={`${import.meta.env.BASE_URL}projects/${asset}.webp`} alt="" width="704" height="440" loading="lazy" />
     <video ref={video} muted playsInline loop preload="none" aria-hidden="true"
       onPlaying={() => setPlaying(true)} className={playing ? 'is-playing' : ''} />
     <span className="preview-indicator" aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>

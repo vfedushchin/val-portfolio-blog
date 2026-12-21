@@ -59,7 +59,7 @@ export function Portrait({name}: {name: string}) {
     currentTarget.style.removeProperty('--tilt-y')
   }}>
     <div className="portrait-stage" data-assembled={visible && loaded}>
-      <img src="/portrait.webp" alt={name} width="1024" height="866" onLoad={() => setLoaded(true)} />
+      <img src={`${import.meta.env.BASE_URL}portrait.webp`} alt={name} width="1024" height="866" onLoad={() => setLoaded(true)} />
       {visible && loaded && <div className="portrait-mosaic" aria-hidden="true">
         {tiles.map(({x, y, delay, spread}, index) =>
           <span className={y === rows - 1 ? 'portrait-tile portrait-tile-edge' : 'portrait-tile'} key={index} style={{
