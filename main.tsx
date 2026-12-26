@@ -93,6 +93,14 @@ function Portfolio(){
           </div>
           <ProjectPreview asset="afterimage" title="Afterimage" />
         </article>
+        <article className="project-card">
+          <div className="project-copy">
+            <h3>Roomly</h3>
+            <p>An interactive calendar for checking meeting room availability and booking a time slot.</p>
+            <ProjectLink href="https://vfedushchin.github.io/meeting-room-booking/">Explore Roomly</ProjectLink>
+          </div>
+          <ProjectPreview asset="roomly" title="Roomly" />
+        </article>
       </div>
     </section><section className="spread" id="contact"><SectionTitle>Get in touch</SectionTitle><div><p className="story">{p.contact}</p><div className="contacts"><a href={'mailto:'+p.email}>{p.email}</a><a href={p.linkedin}>LinkedIn</a></div></div></section></main><footer>{p.name}<a href="#top">Back to top</a></footer></>
 }
