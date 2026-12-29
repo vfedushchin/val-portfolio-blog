@@ -52,12 +52,55 @@ function TrackerProject() {
   const video = useRef<HTMLVideoElement>(null)
   const tour = `${import.meta.env.BASE_URL}projects/tracker-tour`
 
-  function watch() {
+  const pending = useRef<AbortController | null>(null)
+  const [notice, setNotice] = useState('')
+
+  function stopTour() {
+    pending.current?.abort()
+    pending.current = null
+    const player = video.current
+    if (!player) return
+    player.pause()
+    if (player.src.startsWith('blob:')) URL.revokeObjectURL(player.src)
+    player.removeAttribute('src')
+    player.load()
+    setNotice('')
+  }
+
+  async function watch() {
     const player = video.current
     if (!player || !dialog.current) return
     dialog.current.showModal()
-    if (!player.getAttribute('src')) player.src = `${tour}.mp4`
-    void player.play().catch(() => player.focus())
+    const request = new AbortController()
+    pending.current = request
+    const url = `${tour}.mp4`
+    // Sites serves the entire MP4 even for byte-range requests. A local Blob
+    // gives the native player random access without changing other hosts.
+    if (location.hostname.endsWith('.chatgpt.site')) {
+      setNotice('Loading video…')
+      try {
+        const response = await fetch(url, { signal: request.signal })
+        if (!response.ok) throw new Error('Video unavailable')
+        const file = await response.blob()
+        if (request.signal.aborted) return
+        player.src = URL.createObjectURL(file)
+        setNotice('')
+      } catch {
+        if (request.signal.aborted) return
+        player.src = url
+        setNotice('Streaming video. Seeking may be limited.')
+      }
+    } else {
+      player.src = url
+    }
+    try {
+      await player.play()
+    } catch {
+      if (!request.signal.aborted) {
+        setNotice(player.error ? 'Video unavailable. Please try again.' : 'Press play to start.')
+        player.focus()
+      }
+    }
   }
 
   return <article className="project-card" id="job-application-tracker">
@@ -73,12 +116,13 @@ function TrackerProject() {
     </div>
     <ProjectPreview asset="tracker" title="Job Application Tracker" onWatch={watch} />
     <dialog ref={dialog} className="tracker-tour" aria-labelledby="tracker-title"
-      onClose={() => video.current?.pause()}>
+      onClose={stopTour}>
       <div className="tour-heading">
         <h3 id="tracker-title">Job Application Tracker</h3>
         <button type="button" onClick={() => dialog.current?.close()}>Close</button>
       </div>
-      <video ref={video} controls playsInline preload="none" poster={`${tour}.webp`}
+      {notice && <p role="status">{notice}</p>}
+      <video ref={video} controls playsInline preload="none" onPlaying={() => setNotice('')} poster={`${tour}.webp`}
         aria-label="Job Application Tracker walkthrough with music and sound effects" />
     </dialog>
   </article>
