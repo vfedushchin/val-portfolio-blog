@@ -382,3 +382,38 @@
 @media (max-width: 480px) {
   header nav { gap: clamp(.4rem, 2vw, .75rem); font-size: .82rem; }
 }
+
+.project-stack {
+  font: .88rem/1.6 'SFMono-Regular', Consolas, monospace;
+}
+.tracker-actions, .tour-heading {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.tracker-actions { flex-wrap: wrap; margin-left: -.85rem; }
+.tracker-actions button { font-size: .92rem; min-height: 2.75rem; }
+.tracker-tour {
+  width: min(94vw, 70rem);
+  padding: 1rem;
+  color: var(--ink);
+  background: #121411;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+}
+.tracker-tour::backdrop { background: #050705de; }
+.tour-heading { justify-content: space-between; margin-bottom: 1rem; }
+.tour-heading h3 { margin: 0; font-size: 1.15rem; }
+.tracker-tour video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 72dvh;
+  background: black;
+}
+body:has(.tracker-tour[open]) { overflow: hidden; }
+.project-stack { text-wrap: balance; }
+@media (min-width: 721px) and (max-width: 980px) {
+  #job-application-tracker { grid-template-columns: minmax(0, 1fr); }
+  #job-application-tracker .project-preview { max-width: 22rem; }
+}

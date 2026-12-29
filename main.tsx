@@ -7,7 +7,7 @@ import {Sculpture} from './Sculpture'
 import {Portrait} from './Portrait'
 import './style.css'
 
-function ProjectPreview({asset, title}: {asset: string; title: string}) {
+function ProjectPreview({asset, title, onWatch}: {asset: string; title: string; onWatch?: () => void}) {
   const video = useRef<HTMLVideoElement>(null)
   const [requested, setRequested] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -26,19 +26,61 @@ function ProjectPreview({asset, title}: {asset: string; title: string}) {
   }
 
   return <button type="button" className="project-preview"
-    aria-label={`Play or pause ${title} preview`} aria-pressed={playing}
+    aria-label={onWatch ? `Watch ${title} video` : `Play or pause ${title} preview`}
+    aria-haspopup={onWatch ? 'dialog' : undefined} aria-pressed={onWatch ? undefined : playing}
     onPointerEnter={event => { if (event.pointerType === 'mouse' && !matchMedia('(prefers-reduced-motion: reduce)').matches) start() }}
     onPointerLeave={event => { if (event.pointerType === 'mouse') stop() }}
     onBlur={stop}
     onClick={() => {
+      if (onWatch) {
+        stop()
+        onWatch()
+        return
+      }
       if (requested && !video.current?.paused) stop()
       else start()
     }}>
     <img src={`${import.meta.env.BASE_URL}projects/${asset}.webp`} alt="" width="704" height="440" loading="lazy" />
     <video ref={video} muted playsInline loop preload="none" aria-hidden="true"
       onPlaying={() => setPlaying(true)} className={playing ? 'is-playing' : ''} />
-    <span className="preview-indicator" aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>
+    <span className="preview-indicator" aria-hidden="true">{playing && !onWatch ? 'Ⅱ' : '▶'}</span>
   </button>
+}
+
+function TrackerProject() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
+  const tour = `${import.meta.env.BASE_URL}projects/tracker-tour`
+
+  function watch() {
+    const player = video.current
+    if (!player || !dialog.current) return
+    dialog.current.showModal()
+    if (!player.getAttribute('src')) player.src = `${tour}.mp4`
+    void player.play().catch(() => player.focus())
+  }
+
+  return <article className="project-card" id="job-application-tracker">
+    <div className="project-copy">
+      <h3>Job Application Tracker</h3>
+      <p>I built a full-stack app to track job applications from saved roles to offers. Link the résumé you sent, move cards across a Kanban board and see which job boards lead to interviews.</p>
+      <p className="project-stack">React · TypeScript · NestJS · Prisma · PostgreSQL · Amazon S3</p>
+      <div className="tracker-actions">
+        <ProjectLink href="https://tracker-production-c3f66611.up.railway.app/">Live demo</ProjectLink>
+        <button type="button" aria-haspopup="dialog" onClick={watch}>Watch video · 36s</button>
+      </div>
+    </div>
+    <ProjectPreview asset="tracker" title="Job Application Tracker" onWatch={watch} />
+    <dialog ref={dialog} className="tracker-tour" aria-labelledby="tracker-title"
+      onClose={() => video.current?.pause()}>
+      <div className="tour-heading">
+        <h3 id="tracker-title">Job Application Tracker</h3>
+        <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+      </div>
+      <video ref={video} controls playsInline preload="none" poster={`${tour}.webp`}
+        aria-label="Job Application Tracker walkthrough with music and sound effects" />
+    </dialog>
+  </article>
 }
 
 function ProjectLink({href, children}: {href: string; children: string}) {
@@ -69,6 +111,7 @@ function Portfolio(){
     <section className="spread" id="skills"><SectionTitle>Skills</SectionTitle><div>{Object.entries(p.skills).map(([group,skills])=><div className="group" key={group}><h3>{group}</h3><p>{skills}</p></div>)}</div></section><section className="spread" id="projects">
       <SectionTitle>Projects</SectionTitle>
       <div className="project-list">
+        <TrackerProject />
         <article className="project-card">
           <div className="project-copy">
             <h3>Matter Studio</h3>
