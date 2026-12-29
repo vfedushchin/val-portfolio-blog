@@ -63,8 +63,9 @@ function TrackerProject() {
   return <article className="project-card" id="job-application-tracker">
     <div className="project-copy">
       <h3>Job Application Tracker</h3>
-      <p>I built a full-stack app to track job applications from saved roles to offers. Link the résumé you sent, move cards across a Kanban board and see which job boards lead to interviews.</p>
-      <p className="project-stack">React · TypeScript · NestJS · Prisma · PostgreSQL · Amazon S3</p>
+      <p>A full-stack app to track applications on a Kanban board, link the résumé you sent and compare interview rates across job boards.</p>
+      <p className="project-stack">React · TypeScript · NestJS · PostgreSQL · Prisma · AWS SDK · S3-compatible Storage · Railway</p>
+      <p>The NestJS backend uses the AWS SDK for JavaScript v3 to store private PDF résumés in Railway Buckets via its S3-compatible API. PostgreSQL stores the résumé metadata.</p>
       <div className="tracker-actions">
         <ProjectLink href="https://tracker-production-c3f66611.up.railway.app/">Live demo</ProjectLink>
         <button type="button" aria-haspopup="dialog" onClick={watch}>Watch video · 36s</button>
